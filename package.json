@@ -1,0 +1,15 @@
+{
+  "name": "texas-holdem-academy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "德州新手村：竖屏单人 AI 德州扑克教学游戏首版",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "test:platforms": "node tests/platform-smoke.js",
+    "serve": "node scripts/serve.mjs",
+    "build:platforms": "node scripts/build-platforms.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "description": "德州新手村教学小游戏首版",
+  "compileType": "game",
+  "projectname": "texas-holdem-academy",
+  "appid": "touristappid",
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "urlCheck": false
+  }
+}
