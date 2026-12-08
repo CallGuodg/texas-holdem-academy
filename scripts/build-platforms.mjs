@@ -23,6 +23,8 @@ function copyDirectory(source, destination) {
 
 for (const target of targets) {
   const output = path.join(dist, target.name);
+  // 每次构建前清空输出目录，避免历史产物（例如早期实验文件）被打进小游戏包。
+  fs.rmSync(output, { recursive: true, force: true });
   fs.mkdirSync(output, { recursive: true });
   copyDirectory(src, path.join(output, 'src'));
   for (const file of ['game.js', 'game.json', 'project.config.json']) {
