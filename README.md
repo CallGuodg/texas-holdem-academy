@@ -26,6 +26,19 @@ npm run serve
 
 操作方式：点击按钮行动；点击右上角“提示”逐条展开提示；点击“下注/加注”选择尺度和金额。
 
+### 调试入口
+
+URL 参数可以直接跳到指定状态，便于复现问题：
+
+| 参数 | 作用 | 示例 |
+| --- | --- | --- |
+| `screen` | 直接进入页面，取值 `home` / `map` / `table` | `?screen=map` |
+| `level` | 指定关卡编号 1–12 | `?screen=table&level=5` |
+| `intro` | `1` 时显示关卡引导页，默认跳过 | `?level=3&intro=1` |
+| `unlock` | `1` 时解锁全部关卡 | `?screen=map&unlock=1` |
+
+组合示例：`http://127.0.0.1:4173/?screen=table&level=8&unlock=1` 直接进入第 8 关牌桌。
+
 ## 测试
 
 ```bash
@@ -45,7 +58,7 @@ npm run build:platforms
 - `dist/wechat`：微信开发者工具项目根目录
 - `dist/douyin`：抖音开发者工具项目根目录
 
-导入前需要把 `project.config.json` 中的占位 AppID 替换为真实 AppID。当前本机未安装微信开发者工具，两个平台工程尚未完成模拟器或真机验证。
+导入前需要把 `project.config.json` 中的占位 AppID 替换为真实 AppID。微信开发者工具会校验 AppID，占位值 `touristappid` 会被服务端拒绝（`code 10 不存在此 AppID`），因此模拟器调试必须换成测试号或正式 AppID。
 
 ## 目录
 
